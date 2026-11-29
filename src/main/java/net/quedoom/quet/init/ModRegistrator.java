@@ -15,27 +15,30 @@ public class ModRegistrator {
         this.LOGGER = LoggerFactory.getLogger(namespace);
     }
 
-    /**
-     * You need to set this in the beginning, where you see the <br>
-     * {@code public static final String MOD_ID = "string";} it should be <br>
-     * {@code public static final String MOD_ID = setNamespace("string");}
-     * Make sure to extend this class in you {@link net.fabricmc.api.ModInitializer}
-     * @return The parameter input, this is just a neat way of calling the method
-     */
     public String namespace() {
         return NAMESPACE;
-    }
-
-    public Component translatable(String prefix, String suffix) {
-        return Component.translatable(prefix + '.' + namespace() + '.' + suffix);
     }
 
     public Identifier of(String path) {
         return Identifier.fromNamespaceAndPath(namespace(), path);
     }
 
-    public String translationString(String prefix, String suffix) {
+    public  Component translatable(String prefix, String suffix) {
+        return Component.translatable(translationString(prefix, suffix));
+    }
+    public  Component translatable(String prefix, String suffix, String... suffixes) {
+        return Component.translatable(translationString(prefix, suffix, suffixes));
+    }
+
+    public  String translationString(String prefix, String suffix) {
         return prefix + '.' + namespace() + '.' + suffix;
+    }
+    public  String translationString(String prefix, String suffix, String... suffixes) {
+        StringBuilder builder = new StringBuilder(translationString(prefix, suffix));
+        for (String string : suffixes) {
+            builder.append(".").append(string);
+        }
+        return builder.toString();
     }
 
     public void logInfo(String toLog) {
