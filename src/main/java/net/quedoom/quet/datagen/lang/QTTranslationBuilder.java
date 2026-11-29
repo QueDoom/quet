@@ -15,7 +15,9 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.quedoom.quet.datagen.advancement.QTAdvancement;
+import net.quedoom.quet.fluid.CompleteFluid;
 import net.quedoom.quet.init.ModRegistrator;
 import net.quedoom.quet.misc.LocalizedGetPath;
 import net.quedoom.quet.misc.QueTObjectStorage;
@@ -29,6 +31,10 @@ public record QTTranslationBuilder(FabricLanguageProvider.TranslationBuilder bui
 
     public static QTTranslationBuilder of(FabricLanguageProvider.TranslationBuilder builder, String namespace) {
         return new QTTranslationBuilder(builder, namespace);
+    }
+
+    private ModRegistrator registrator() {
+        return new ModRegistrator(namespace);
     }
 
     public void auto(Block block) {
@@ -53,6 +59,14 @@ public record QTTranslationBuilder(FabricLanguageProvider.TranslationBuilder bui
     public void auto(ResourceKey<CreativeModeTab> tab) {
         String translateLeft =  "creativeModeTab." + namespace + '.' + tab.identifier().getPath();
         this.builder.add(translateLeft, snakeToTitleCase(tab.identifier().getPath()));
+    }
+
+    public void auto(CompleteFluid fluid) {
+        String name = fluid.name();
+
+        this.builder.add(registrator().translationString("fluid", name), snakeToTitleCase(name));
+        this.builder.add(registrator().translationString("block", name), snakeToTitleCase(name));
+        this.builder.add(registrator().translationString("item", name + "_bucket"), snakeToTitleCase(name));
     }
 
     public void auto(QTAdvancement advancement) {
