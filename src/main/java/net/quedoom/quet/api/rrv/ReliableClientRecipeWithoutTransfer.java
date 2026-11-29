@@ -5,7 +5,13 @@ import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import net.minecraft.resources.Identifier;
 
 public abstract class ReliableClientRecipeWithoutTransfer implements ReliableClientRecipe {
-    public ReliableClientRecipeWithoutTransfer() {}
+    private final Identifier identifier;
+    private final ReliableClientRecipeType type;
+    @Deprecated
+    public ReliableClientRecipeWithoutTransfer(Identifier identifier, ReliableClientRecipeType type) {
+        this.identifier = identifier;
+        this.type = type;
+    }
     @Override
     public boolean supportsItemTransfer() {
         return false;
@@ -13,15 +19,11 @@ public abstract class ReliableClientRecipeWithoutTransfer implements ReliableCli
 
     @Override
     public ReliableClientRecipeType getType() {
-        return zeType();
+        return type;
     }
-
-    protected abstract ReliableClientRecipeType zeType();
 
     @Override
     public Identifier getId() {
-        return identifier();
-    }
-
-    public abstract Identifier identifier();
+        return identifier;
+    };
 }

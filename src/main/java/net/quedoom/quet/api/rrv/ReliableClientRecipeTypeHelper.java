@@ -12,7 +12,8 @@ import java.util.List;
 public abstract class ReliableClientRecipeTypeHelper implements ReliableClientRecipeType {
     private final Component display;
     private final String name;
-    private final List<ItemStack> displayAndWorkstation;
+    private final List<ItemStack> workstations;
+    private final ItemStack displayStack;
     private final int width, height;
 
     protected abstract String namespace();
@@ -20,21 +21,32 @@ public abstract class ReliableClientRecipeTypeHelper implements ReliableClientRe
         return new ModRegistrator(namespace());
     }
 
-    protected ReliableClientRecipeTypeHelper(Component displayName, String name,
-                                             List<ItemStack> displayAndWorkstation, int width, int height) {
+    public ReliableClientRecipeTypeHelper(Component displayName, String name, ItemStack display,
+                                          List<ItemStack> workstations, int width, int height) {
         this.display = displayName;
         this.name = name;
-        this.displayAndWorkstation = displayAndWorkstation;
+        this.displayStack = display;
+        this.workstations = workstations;
         this.width = width;
         this.height = height;
     }
 
-    protected ReliableClientRecipeTypeHelper(String name, List<ItemStack> displayAndWorkstation, int width, int height) {
+    public ReliableClientRecipeTypeHelper(String name, ItemStack display, List<ItemStack> workstations, int width, int height) {
         this.display = registrator().translatable("rrv", name);
         this.name = name;
-        this.displayAndWorkstation = displayAndWorkstation;
+        this.displayStack = display;
+        this.workstations = workstations;
         this.width = width;
         this.height = height;
+    }
+
+    public ReliableClientRecipeTypeHelper(Component displayName, String name,
+                                             List<ItemStack> displayAndWorkstation, int width, int height) {
+        this(displayName, name, displayAndWorkstation.getFirst(), displayAndWorkstation, width, height);
+    }
+
+    public ReliableClientRecipeTypeHelper(String name, List<ItemStack> displayAndWorkstation, int width, int height) {
+        this(name, displayAndWorkstation.getFirst(), displayAndWorkstation, width, height);
     }
 
     @Override
@@ -64,11 +76,11 @@ public abstract class ReliableClientRecipeTypeHelper implements ReliableClientRe
 
     @Override
     public ItemStack getIcon() {
-        return this.displayAndWorkstation.getFirst();
+        return this.displayStack;
     }
 
     @Override
     public List<ItemStack> getCraftReferences() {
-        return this.displayAndWorkstation;
+        return this.workstations;
     }
 }
