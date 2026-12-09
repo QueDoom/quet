@@ -1,5 +1,6 @@
 package net.quedoom.quet.init;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -7,10 +8,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -21,7 +25,17 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.function.Function;
 
-public class QueTBlock extends ModRegistrator{
+public class QueTBlock extends ModRegistrator {
+    public static void setChangedAndComparator(Level level, BlockPos pos, BlockState state) {
+        level.sendBlockUpdated(pos, state, state, 3);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+        level.updateNeighbourForOutputSignal(pos, state.getBlock());
+    }
+    public static void setChanged(Level level, BlockPos pos, BlockState state) {
+        level.sendBlockUpdated(pos, state, state, 3);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+    }
+
     public QueTBlock(@NonNull String namespace) {
         super(namespace);
     }
