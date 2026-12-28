@@ -1,5 +1,7 @@
 package net.quedoom.quet.init;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.EntityTypeTags;
@@ -16,6 +18,9 @@ import net.minecraft.world.level.material.Fluid;
 import net.quedoom.quet.misc.GetPath;
 import net.quedoom.quet.villager.QTVillagerTrade;
 import org.jspecify.annotations.NonNull;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class QueTTag {
@@ -131,5 +136,20 @@ public static class QTPotionTags extends ModRegistrator {
         }
     }
 
+    public static List<Item> itemsInTag(TagKey<Item> tag) {
+        List<Item> items = new ArrayList<>();
+        for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) {
+            items.add(holder.value());
+        }
+        return items;
+    }
+
+    public static List<Block> blocksInTag(TagKey<Block> tag) {
+        List<Block> blocks = new ArrayList<>();
+        for (Holder<Block> holder : BuiltInRegistries.BLOCK.getTagOrEmpty(tag)) {
+            blocks.add(holder.value());
+        }
+        return blocks;
+    }
 
 }
